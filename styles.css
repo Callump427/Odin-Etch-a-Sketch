@@ -1,0 +1,28 @@
+#grid-container {
+    display: flex;
+    flex-direction: column;
+    /* 1. Give the canvas a fixed square size */
+    width: 80%;  
+    height: 300px;
+    margin: 20px auto; /* Centers the grid on your screen */
+    border: 2px solid black; 
+    background-color: white;
+}
+
+.grid-row {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    flex: 1; /* Automatically splits the 500px height equally among rows */
+}
+
+.grid-box {
+    /* REMOVED: display: flex (unless you want text inside the squares) */
+    /* REMOVED: height: 50px (Fixed heights break the resizing logic) */
+    
+    flex: 1; /* Automatically splits the row width equally among boxes */
+    height: 100%; /* Spreads the box to fill the entire height of its row */
+    background-color: white;
+    border: 1px solid #e0e0e0; /* A lighter border looks much cleaner than pure black */
+    box-sizing: border-box; /* CRITICAL: Includes the border in the box's size calculation */
+}
