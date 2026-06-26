@@ -2,6 +2,10 @@ const gridContainer = document.getElementById("grid-container");
 const clearButton = document.getElementById("clear-button");
 const resizeButton = document.getElementById("resize-button");
 
+function getRandomInt(max) {
+  return Math.floor(Math.random() * max);
+}
+
 function createGrid(size) {
     gridContainer.innerHTML = ""; // Clear existing grid
 
@@ -14,8 +18,12 @@ function createGrid(size) {
             const box = document.createElement("div");
             box.classList.add("grid-box");
 
+                const red = getRandomInt(256); 
+                const green = getRandomInt(256);
+                const blue = getRandomInt(256);
+
             box.addEventListener("mouseover", () => {
-                box.style.backgroundColor = "black";
+                box.style.backgroundColor = `rgb(${red}, ${green}, ${blue})`
                 box.style.color = "white";
                 box.style.opacity = "0.5";
             });
